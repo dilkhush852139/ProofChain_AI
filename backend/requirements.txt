@@ -1,0 +1,20 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+sqlalchemy==2.0.35
+psycopg2-binary>=2.9.9
+python-multipart==0.0.9
+python-dotenv==1.0.1
+pyjwt==2.9.0
+pydantic[email]>=2.9.2
+pymupdf>=1.24.10
+pillow>=10.4.0
+numpy>=1.26.4
+opencv-python-headless>=4.10.0.84
+reportlab==4.2.2
+langgraph==0.2.28
+requests==2.32.3
+
+# --- Optional OCR engines (install ONE for scanned PDFs / screenshots) ---
+# pytesseract==0.3.13      # lightweight; needs the Tesseract binary installed
+# paddleocr==2.8.1         # blueprint choice; heavy (needs paddlepaddle)
+# paddlepaddle==2.6.2

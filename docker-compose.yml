@@ -1,0 +1,40 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: proofchain
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-proofchain}
+      POSTGRES_DB: proofchain
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U proofchain"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://proofchain:${POSTGRES_PASSWORD:-proofchain}@db:5432/proofchain
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+      STORAGE_DIR: /app/storage
+      ENABLE_WEB_CHECKS: ${ENABLE_WEB_CHECKS:-true}
+      CORS_ORIGINS: http://localhost:8080
+    volumes:
+      - evidence:/app/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  pgdata:
+  evidence:
